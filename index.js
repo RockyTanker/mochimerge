@@ -21,7 +21,8 @@ const botList = [
     ["sideswipe", "sg_sideswipe"],
     ["red_alert"],
     ["mirage", "wfc_mirage"],
-    ["starscream"], ["skywarp"], ["thundercracker"],
+    ["starscream", "coronation_starscream"], 
+    ["skywarp"], ["thundercracker"],
     ["rumble", "frenzy"],
     ["prowl"],
     ["prime", "sg_prime", "nemesis_prime"]
@@ -33,6 +34,7 @@ const chanceList = {
     megatron: [85, 10, 5],
     sideswipe: [80, 20],
     mirage: [67, 33],
+    starscream: [86, 14],
     rumble: [50, 50],
     prime: [85, 10, 5]
 }
@@ -83,6 +85,11 @@ function weightedRandom(items, weights) {
 
 }
 
+// Close me...
+function closeBanner() {
+    document.querySelector("#warnBanner").remove()
+}
+
 // Toggle SFX
 var sfxEnabled = true
 function toggleSFX(el) {
@@ -94,6 +101,15 @@ function toggleSFX(el) {
         sfxEnabled = true
     }
 }  
+
+// Refresh warning
+window.addEventListener('beforeunload', (event) => {
+  // Triggers the browser's confirmation dialog
+  event.preventDefault();
+  
+  // Included for legacy browser compatibility
+  event.returnValue = ''; 
+});
 
 // Storage
 function saveInventory() {
